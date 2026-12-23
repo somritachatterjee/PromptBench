@@ -1,0 +1,25 @@
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+backend/.env
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Database
+*.db
+*.sqlite3
+
+# Node
+node_modules/
+dist/
+
+# Editors and OS
+.vscode/
+.DS_Store
+Thumbs.db
