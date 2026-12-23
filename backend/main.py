@@ -18,16 +18,22 @@ DB_PATH = os.path.join(BASE_DIR, "promptbench.db")
 
 app = FastAPI(title="PromptBench API", version="2.0.0")
 
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+    ] + [
+        origin.strip()
+        for origin in os.getenv("FRONTEND_URLS", "").split(",")
+        if origin.strip()
     ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 API_KEY = os.getenv("GROQ_API_KEY")
 client = (
