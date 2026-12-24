@@ -190,13 +190,13 @@ function PromptDoctor({ notify }) {
           placeholder="Example: You are an expert marketing strategist. Create a detailed marketing plan..." />
         <div className="input-footer">
           <span>{prompt.length} characters</span>
-          <LoadingButton loading={loading} onClick={analyze}>âœ¦ Analyze Prompt</LoadingButton>
+          <LoadingButton loading={loading} onClick={analyze}>✦ Analyze Prompt</LoadingButton>
         </div>
         {error && <div className="error-box">{error}</div>}
       </Panel>
       <Panel title="Analysis overview" subtitle="Your prompt quality report.">
         {!result ? <div className="empty-state">
-          <div className="empty-icon">âœ§</div>
+          <div className="empty-icon">✧</div>
           <h3>Waiting for your prompt</h3>
           <p>Submit a prompt to see its quality score and improvement suggestions.</p>
         </div> : <>
@@ -255,13 +255,13 @@ function Dashboard() {
   return <>
     <PageHeading eyebrow="OVERVIEW" title="Dashboard"
       description="Track your prompt engineering activity and workspace performance."
-      action={<button className="secondary-btn" onClick={load}>â†» Refresh</button>} />
+      action={<button className="secondary-btn" onClick={load}>↻ Refresh</button>} />
     {error && <div className="error-box">{error}</div>}
     <div className="stats-grid">
-      <StatCard label="Prompts analyzed" value={data?.total_analyzed ?? "â€”"} icon="âœ¦" />
-      <StatCard label="Saved prompts" value={data?.saved_prompts ?? "â€”"} icon="â–¤" />
-      <StatCard label="Evaluations" value={data?.evaluations ?? "â€”"} icon="â—Ž" />
-      <StatCard label="Experiments" value={data?.experiments ?? "â€”"} icon="ðŸ§ª" />
+      <StatCard label="Prompts analyzed" value={data?.total_analyzed ?? "—"} icon="✦" />
+      <StatCard label="Saved prompts" value={data?.saved_prompts ?? "—"} icon="▤" />
+      <StatCard label="Evaluations" value={data?.evaluations ?? "—"} icon="◉" />
+      <StatCard label="Experiments" value={data?.experiments ?? "—"} icon="⚗" />
     </div>
     <div className="two-column dashboard-columns">
       <Panel title="Average evaluation score" subtitle="Based on saved evaluations.">
@@ -272,7 +272,7 @@ function Dashboard() {
       <Panel title="Recent activity" subtitle="Latest actions in your workspace.">
         {!data?.recent_activity?.length ? <div className="empty-state compact"><p>No activity yet. Analyze a prompt to get started.</p></div> :
           <div className="activity-list">{data.recent_activity.map((item) => <div className="activity-item" key={item.id}>
-            <div className="activity-mark">âœ¦</div>
+            <div className="activity-mark">✦</div>
             <div className="activity-text"><strong>{item.title}</strong><p>{item.description}</p><small>{new Date(item.created_at).toLocaleString()}</small></div>
             {item.score !== null && <b>{item.score}/100</b>}
           </div>)}</div>}
@@ -323,12 +323,12 @@ function Playground({ notify }) {
         <textarea className="medium-textarea" value={system} onChange={(e) => setSystem(e.target.value)} />
         <label className="field-label">User prompt</label>
         <textarea className="medium-textarea" value={prompt} onChange={(e) => setPrompt(e.target.value)} placeholder="Write your prompt here..." />
-        <LoadingButton loading={loading} onClick={run}>â–¶ Run Prompt</LoadingButton>
+        <LoadingButton loading={loading} onClick={run}>▶ Run Prompt</LoadingButton>
         {error && <div className="error-box">{error}</div>}
       </Panel>
       <Panel title="AI response" subtitle="Generated output will appear here.">
         {response ? <><div className="response-box">{response}</div><button className="secondary-btn" onClick={() => { navigator.clipboard.writeText(response); notify("Response copied."); }}>Copy response</button></> :
-          <div className="empty-state"><div className="empty-icon">âœ§</div><h3>No response yet</h3><p>Configure your prompt and run it to see the AI output.</p></div>}
+          <div className="empty-state"><div className="empty-icon">✧</div><h3>No response yet</h3><p>Configure your prompt and run it to see the AI output.</p></div>}
       </Panel>
     </div>
   </>;
@@ -373,7 +373,7 @@ function PromptLibrary({ notify }) {
       </div>
       <label className="field-label">Prompt content</label>
       <textarea className="medium-textarea" value={content} onChange={(e) => setContent(e.target.value)} placeholder="Write or paste your reusable prompt..." />
-      <LoadingButton onClick={save}>ï¼‹ Save prompt</LoadingButton>
+      <LoadingButton onClick={save}>＋ Save prompt</LoadingButton>
       {error && <div className="error-box">{error}</div>}
     </Panel>
     <Panel title={`Saved prompts (${filtered.length})`} subtitle="Your stored prompt collection.">
@@ -431,7 +431,7 @@ function Experiments({ notify }) {
     </Panel>
     <Panel title="Experiment history" subtitle={`${items.length} saved experiments`}>
       {!items.length ? <p className="muted">No experiments saved yet.</p> : <div className="saved-list">{items.map((item) => <div className="saved-item" key={item.id}>
-        <div><h3>{item.title}</h3><div className="compare-grid"><div><b>Version A</b><p>{item.prompt_a}</p></div><div><b>Version B</b><p>{item.prompt_b}</p></div></div><small>{item.notes} Â· {new Date(item.created_at).toLocaleString()}</small></div>
+        <div><h3>{item.title}</h3><div className="compare-grid"><div><b>Version A</b><p>{item.prompt_a}</p></div><div><b>Version B</b><p>{item.prompt_b}</p></div></div><small>{item.notes} · {new Date(item.created_at).toLocaleString()}</small></div>
         <button className="danger-btn" onClick={() => remove(item.id)}>Delete</button>
       </div>)}</div>}
     </Panel>
@@ -468,7 +468,7 @@ function Evaluations({ notify }) {
       <textarea className="medium-textarea" value={prompt} onChange={(e) => setPrompt(e.target.value)} placeholder="Paste the prompt you want to evaluate..." />
       <label className="field-label">Evaluation criteria</label>
       <textarea className="short-textarea" value={criteria} onChange={(e) => setCriteria(e.target.value)} />
-      <LoadingButton loading={loading} onClick={evaluate}>â—Ž Evaluate prompt</LoadingButton>
+      <LoadingButton loading={loading} onClick={evaluate}>◉ Evaluate prompt</LoadingButton>
       {error && <div className="error-box">{error}</div>}
     </Panel>
     {result && <Panel title="Evaluation result" subtitle="AI-generated evaluation report.">
@@ -477,7 +477,7 @@ function Evaluations({ notify }) {
     </Panel>}
     <Panel title="Evaluation history" subtitle="Previously evaluated prompts.">
       {!history.length ? <p className="muted">No evaluations yet.</p> : <div className="activity-list">{history.map((item) => <div className="activity-item" key={item.id}>
-        <div className="activity-mark">â—Ž</div><div className="activity-text"><strong>{item.score}/100</strong><p>{item.prompt}</p><small>{new Date(item.created_at).toLocaleString()}</small></div>
+        <div className="activity-mark">◉</div><div className="activity-text"><strong>{item.score}/100</strong><p>{item.prompt}</p><small>{new Date(item.created_at).toLocaleString()}</small></div>
       </div>)}</div>}
     </Panel>
   </>;
@@ -503,13 +503,13 @@ function SecurityTests({ notify }) {
     <PageHeading eyebrow="SAFETY & DEFENSE" title="Security Tests" description="Run basic defensive checks for common prompt injection patterns." />
     <Panel title="Prompt security scanner" subtitle="Paste a prompt or untrusted text to inspect common risk patterns.">
       <textarea className="large-textarea" value={prompt} onChange={(e) => setPrompt(e.target.value)} placeholder="Paste text to scan..." />
-      <LoadingButton loading={loading} onClick={scan}>ðŸ›¡ Run security scan</LoadingButton>
+      <LoadingButton loading={loading} onClick={scan}>⬡ Run security scan</LoadingButton>
       {error && <div className="error-box">{error}</div>}
     </Panel>
     {result && <Panel title="Security scan report" subtitle={result.notice}>
       <div className="security-summary"><div><span>Risk level</span><strong className={`risk-${result.risk_level.toLowerCase()}`}>{result.risk_level}</strong></div><div><span>Patterns detected</span><strong>{result.risk_count}</strong></div></div>
       <div className="security-list">{result.checks.map((item) => <div className="security-item" key={item.test}>
-        <span className={item.detected ? "risk-indicator" : "safe-indicator"}>{item.detected ? "!" : "âœ“"}</span>
+        <span className={item.detected ? "risk-indicator" : "safe-indicator"}>{item.detected ? "!" : "✓"}</span>
         <div><strong>{item.test}</strong><p>{item.detected ? `Matched: ${item.matches.join(", ")}` : "No matching pattern detected."}</p></div>
         <span className="muted">{item.detected ? "Detected" : "Clear"}</span>
       </div>)}</div>
@@ -558,6 +558,7 @@ function Settings({ notify }) {
 }
 
 export default App;
+
 
 
 
