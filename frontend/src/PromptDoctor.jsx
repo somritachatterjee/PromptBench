@@ -94,7 +94,7 @@ function PromptDoctor() {
               <h2>Your Prompt</h2>
               <p>Enter the prompt you want to analyze.</p>
             </div>
-            <span className="doctor-card-icon">âœŽ</span>
+            <span className="doctor-card-icon">	Edit</span>
           </div>
 
           <textarea
@@ -110,7 +110,7 @@ function PromptDoctor() {
               onClick={analyzePrompt}
               disabled={loading}
             >
-              {loading ? "Analyzing..." : "Analyze Prompt â†’"}
+              {loading ? "Analyzing..." : "Analyze Prompt 	->"}
             </button>
           </div>
 
@@ -127,7 +127,7 @@ function PromptDoctor() {
               <h2>Prompt Quality</h2>
               <p>Your AI-powered analysis.</p>
             </div>
-            <span className="doctor-card-icon">âœ¦</span>
+            <span className="doctor-card-icon">	*</span>
           </div>
 
           {loading ? (
@@ -138,7 +138,7 @@ function PromptDoctor() {
             </div>
           ) : !result ? (
             <div className="empty-analysis">
-              <div className="empty-icon">âœ¦</div>
+              <div className="empty-icon">	*</div>
               <h3>No analysis yet</h3>
               <p>
                 Enter a prompt and click Analyze Prompt
@@ -237,7 +237,7 @@ function PromptDoctor() {
                   <h3>Improved Prompt</h3>
 
                   <button onClick={copyImprovedPrompt}>
-                    {copied ? "âœ“ Copied!" : "Copy Prompt"}
+                    {copied ? "	OK Copied!" : "Copy Prompt"}
                   </button>
                 </div>
 

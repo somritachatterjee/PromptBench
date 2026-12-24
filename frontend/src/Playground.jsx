@@ -107,7 +107,7 @@ const handleRun = async () => {
             <div className="playground-footer">
               <span>{userPrompt.length} characters</span>
               <button onClick={handleRun} disabled={loading}>
-                     {loading ? "Generating..." : "Run Prompt â†’"}
+                     {loading ? "Generating..." : "Run Prompt "}
               </button>
             </div>
           </div>
@@ -122,7 +122,7 @@ const handleRun = async () => {
             </div>
           ) : (
             <div className="response-empty">
-              <div className="response-icon">âœ¦</div>
+              <div className="response-icon">*</div>
               <h3>Ready to experiment?</h3>
               <p>
                 Enter a prompt and click Run Prompt
