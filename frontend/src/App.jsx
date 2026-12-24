@@ -17,14 +17,14 @@ async function api(path, options = {}) {
 }
 
 const menu = [
-  ["Prompt Doctor", "ðŸ©º"],
-  ["Dashboard", "â–¦"],
-  ["Playground", "âš¡"],
-  ["Prompt Library", "â–¤"],
-  ["Experiments", "ðŸ§ª"],
-  ["Evaluations", "â—Ž"],
-  ["Security Tests", "ðŸ›¡"],
-  ["Settings", "âš™"],
+  ["Prompt Doctor", "✦"],
+  ["Dashboard", "▦"],
+  ["Playground", "⚡"],
+  ["Prompt Library", "▤"],
+  ["Experiments", "⚗"],
+  ["Evaluations", "◉"],
+  ["Security Tests", "⬡"],
+  ["Settings", "⚙"],
 ];
 
 const models = [
@@ -558,5 +558,6 @@ function Settings({ notify }) {
 }
 
 export default App;
+
 
 
