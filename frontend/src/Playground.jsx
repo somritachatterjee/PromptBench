@@ -1,4 +1,4 @@
-
+﻿
 import { useState } from "react";
 import "./Playground.css";
 
@@ -21,7 +21,7 @@ const handleRun = async () => {
   setResponse("");
 
   try {
-    const res = await fetch("http://127.0.0.1:8000/api/playground", {
+    const res = await fetch("https://promptbench-nkgw.onrender.com/api/playground", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -107,7 +107,7 @@ const handleRun = async () => {
             <div className="playground-footer">
               <span>{userPrompt.length} characters</span>
               <button onClick={handleRun} disabled={loading}>
-                     {loading ? "Generating..." : "Run Prompt →"}
+                     {loading ? "Generating..." : "Run Prompt â†’"}
               </button>
             </div>
           </div>
@@ -122,7 +122,7 @@ const handleRun = async () => {
             </div>
           ) : (
             <div className="response-empty">
-              <div className="response-icon">✦</div>
+              <div className="response-icon">âœ¦</div>
               <h3>Ready to experiment?</h3>
               <p>
                 Enter a prompt and click Run Prompt
@@ -137,3 +137,4 @@ const handleRun = async () => {
 }
 
 export default Playground;
+

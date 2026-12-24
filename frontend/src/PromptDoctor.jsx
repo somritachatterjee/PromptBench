@@ -1,4 +1,4 @@
-
+﻿
 import { useState } from "react";
 import "./PromptDoctor.css";
 
@@ -22,7 +22,7 @@ function PromptDoctor() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/analyze",
+        "https://promptbench-nkgw.onrender.com/api/analyze",
         {
           method: "POST",
           headers: {
@@ -94,7 +94,7 @@ function PromptDoctor() {
               <h2>Your Prompt</h2>
               <p>Enter the prompt you want to analyze.</p>
             </div>
-            <span className="doctor-card-icon">✎</span>
+            <span className="doctor-card-icon">âœŽ</span>
           </div>
 
           <textarea
@@ -110,7 +110,7 @@ function PromptDoctor() {
               onClick={analyzePrompt}
               disabled={loading}
             >
-              {loading ? "Analyzing..." : "Analyze Prompt →"}
+              {loading ? "Analyzing..." : "Analyze Prompt â†’"}
             </button>
           </div>
 
@@ -127,7 +127,7 @@ function PromptDoctor() {
               <h2>Prompt Quality</h2>
               <p>Your AI-powered analysis.</p>
             </div>
-            <span className="doctor-card-icon">✦</span>
+            <span className="doctor-card-icon">âœ¦</span>
           </div>
 
           {loading ? (
@@ -138,7 +138,7 @@ function PromptDoctor() {
             </div>
           ) : !result ? (
             <div className="empty-analysis">
-              <div className="empty-icon">✦</div>
+              <div className="empty-icon">âœ¦</div>
               <h3>No analysis yet</h3>
               <p>
                 Enter a prompt and click Analyze Prompt
@@ -237,7 +237,7 @@ function PromptDoctor() {
                   <h3>Improved Prompt</h3>
 
                   <button onClick={copyImprovedPrompt}>
-                    {copied ? "✓ Copied!" : "Copy Prompt"}
+                    {copied ? "âœ“ Copied!" : "Copy Prompt"}
                   </button>
                 </div>
 
@@ -301,3 +301,4 @@ function PromptDoctor() {
 }
 
 export default PromptDoctor;
+
